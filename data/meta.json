@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "last_updated": "2026-12-05T13:01:02Z",
-  "anime_count": 20934,
-  "manga_count": 133206,
-  "anime_shards": 5,
-  "manga_shards": 27,
+  "last_updated": "2026-12-06T06:09:17Z",
+  "anime_count": 21744,
+  "manga_count": 134039,
+  "anime_shards": 32,
+  "manga_shards": 39,
   "shard_size": 5000,
   "base_url": "https://raw.githubusercontent.com/itsmechinmoy/dartotsu-media-index/main/data"
 }

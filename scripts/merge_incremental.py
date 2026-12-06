@@ -178,10 +178,20 @@ def update_meta(session: requests.Session) -> None:
     meta_path = DATA_DIR / "meta.json"
     if not meta_path.exists():
         return
-    with meta_path.open() as fh:
+    with meta_path.open(encoding="utf-8") as fh:
         meta = json.load(fh)
-    meta["last_updated"] = datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ")
-    with meta_path.open("w") as fh:
+
+    for sub in ("anime", "manga"):
+        shard_paths = sorted((DATA_DIR / sub).glob("*.json"))
+        total = 0
+        for sp in shard_paths:
+            with sp.open(encoding="utf-8") as fh:
+                total += len(json.load(fh))
+        meta[f"{sub}_count"] = total
+        meta[f"{sub}_shards"] = len(shard_paths)
+
+    meta["last_updated"] = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    with meta_path.open("w", encoding="utf-8") as fh:
         json.dump(meta, fh, indent=2)
 
 
