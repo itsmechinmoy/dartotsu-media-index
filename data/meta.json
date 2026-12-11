@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "last_updated": "2026-12-10T19:18:16Z",
-  "anime_count": 21078,
-  "manga_count": 134014,
+  "last_updated": "2026-12-11T20:32:54Z",
+  "anime_count": 21089,
+  "manga_count": 134115,
   "anime_shards": 32,
   "manga_shards": 39,
   "shard_size": 5000,
